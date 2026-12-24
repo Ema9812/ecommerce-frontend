@@ -1,3 +1,5 @@
+import { useEffect } from "react";
+import { useRouter } from "next/router";
 import useSWR from "swr";
 import useSWRInfinite from "swr/infinite";
 import { fetchAPI, getSavedToken } from "@/lib/api";
@@ -27,6 +29,33 @@ export function useMe() {
     { shouldRetryOnError: false }
   );
   return { user: data, error, isLoading };
+}
+
+// Para las páginas privadas: si no hay sesión manda al login,
+// y le pasa a dónde tiene que volver después
+export function useRequiredMe() {
+  const router = useRouter();
+  const { user, error } = useMe();
+
+  useEffect(() => {
+    if (!router.isReady) return;
+    if (!getSavedToken() || error?.status === 401) {
+      router.replace({
+        pathname: "/signin",
+        query: { redirect: router.asPath },
+      });
+    }
+  }, [error, router]);
+
+  return { user, error };
+}
+
+export function useProduct(productId?: string) {
+  const { data, error } = useSWR<Product>(
+    productId ? `/products/${productId}` : null,
+    fetchAPI
+  );
+  return { product: data, error };
 }
 
 export function useFeaturedProducts() {

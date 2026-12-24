@@ -35,3 +35,38 @@ export async function fetchAPI(input: string, init?: RequestInit) {
   error.status = res.status;
   throw error;
 }
+
+// Le pide al backend que mande el código por mail
+export async function sendCode(email: string) {
+  return fetchAPI("/auth", {
+    method: "POST",
+    body: JSON.stringify({ email }),
+  });
+}
+
+// Cambia el código por un token y lo guarda
+export async function getToken(email: string, code: string) {
+  const data = await fetchAPI("/auth/token", {
+    method: "POST",
+    body: JSON.stringify({ email, code: Number(code) }),
+  });
+  saveToken(data.token);
+}
+
+export async function updateMe(data: {
+  name: string;
+  address: string;
+  phone: string;
+}) {
+  return fetchAPI("/me", {
+    method: "PATCH",
+    body: JSON.stringify(data),
+  });
+}
+
+// Crea la orden y devuelve el link de pago de Mercado Pago
+export async function createOrder(productId: string): Promise<{ url: string }> {
+  return fetchAPI(`/order?productId=${encodeURIComponent(productId)}`, {
+    method: "POST",
+  });
+}
