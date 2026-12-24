@@ -1,29 +1,37 @@
+import Head from "next/head";
 import styled from "styled-components";
-import { Title, Subtitle, LargeText, Body } from "@/ui/typography";
-import { Button, YellowButton, PinkButton, CyanButton } from "@/ui/buttons";
-import { TextField } from "@/ui/text-field";
+import { FeaturedProducts } from "@/components/featured-products";
+import { SearchForm } from "@/components/search-form";
+import { Title } from "@/ui/typography";
 
-const Container = styled.main`
-  display: grid;
-  gap: 16px;
-  max-width: 360px;
-  margin: 40px auto;
-  padding: 0 20px;
+const Hero = styled.section`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 90px 20px 130px;
+  text-align: center;
 `;
 
-// Página de prueba para ver la capa ui. Después acá va la home
-export default function Home() {
+export default function HomePage() {
   return (
-    <Container>
-      <Title>Title</Title>
-      <Subtitle>Subtitle</Subtitle>
-      <LargeText>Large</LargeText>
-      <Body>Texto común de la página</Body>
-      <Button>Buscar</Button>
-      <YellowButton>Continuar</YellowButton>
-      <PinkButton>Ingresar</PinkButton>
-      <CyanButton>Comprar</CyanButton>
-      <TextField label="Email" type="email" name="email" />
-    </Container>
+    <>
+      <Head>
+        <title>Compralo | El mejor e-commerce</title>
+        <meta
+          name="description"
+          content="Encontrá ropa, tecnología, accesorios y cosas para tu casa en Compralo."
+        />
+      </Head>
+      <Hero>
+        <Title>
+          El mejor
+          <br />
+          e-commerce
+        </Title>
+        <SearchForm variant="home" />
+      </Hero>
+      <FeaturedProducts />
+    </>
   );
 }
